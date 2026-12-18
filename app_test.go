@@ -41,7 +41,7 @@ func TestApp_FindCommand_NotFound(t *testing.T) {
 	assert.Contains(t, err.Error(), "unknown command")
 }
 
-// TestApp_FindCommand_NoCommand tests that findCommand returns an error when no command is specified.
+// TestApp_FindCommand_NoCommand tests that findCommand rejects an absent command.
 func TestApp_FindCommand_NoCommand(t *testing.T) {
 	app := NewApp("testapp")
 
@@ -221,7 +221,7 @@ func TestApp_RunWithArgs_UsageStreams(t *testing.T) {
 	})
 }
 
-// TestApp_Run tests that Run dispatches os.Args without the program name.
+// TestApp_Run tests that Run dispatches os.Args minus the program name.
 func TestApp_Run(t *testing.T) {
 	app := NewApp("testapp")
 	var got []string

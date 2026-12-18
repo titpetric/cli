@@ -17,7 +17,7 @@ var errNoCommand = errors.New("no command found")
 type App struct {
 	// Name is the executable name shown in usage output.
 	Name string
-	// DefaultCommand is selected when no explicit command is provided.
+	// DefaultCommand is selected if no explicit command is provided.
 	DefaultCommand string
 	// Stdout receives the usage text printed when help is asked for.
 	// A nil Stdout means os.Stdout.
@@ -56,14 +56,12 @@ func NewApp(name string) *App {
 	}
 }
 
-// Run passes os.Args without the command name to RunWithArgs().
+// Run passes os.Args minus the command name to RunWithArgs().
 func (app *App) Run() error {
 	return app.RunWithArgs(os.Args[1:])
 }
 
-// RunWithArgs selects and executes a command with a context canceled by SIGINT
-// or SIGTERM. Help requests return nil; lookup and flag parsing errors print
-// usage, while errors returned by Command.Run do not.
+// RunWithArgs executes the selected command with a SIGINT/SIGTERM context.
 func (app *App) RunWithArgs(args []string) error {
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer cancel()
@@ -253,8 +251,7 @@ func (app *App) FindCommand(commands []string, fallback string) (*Command, error
 	return nil, fmt.Errorf("no command specified")
 }
 
-// ParseCommands cleans up args[], returning only commands.
-// If no commands are detected, DefaultCommand is returned.
+// ParseCommands returns leading command names, defaulting to DefaultCommand.
 func (app *App) ParseCommands(args []string) []string {
 	result := []string{}
 	for _, v := range args {

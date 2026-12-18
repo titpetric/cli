@@ -20,7 +20,7 @@
 //		return err
 //	}
 //
-// [App.DefaultCommand] selects a command when no explicit command is present.
+// [App.DefaultCommand] selects a command when the caller names none.
 // Flags are defined in [Command.Bind]. Before argument parsing, matching
 // environment variables are applied to unchanged flags: names are lowercased
 // and underscores become hyphens, so DB_DSN maps to --db-dsn.

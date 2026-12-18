@@ -61,10 +61,7 @@ var (
 	ContinueOnError = pflag.ContinueOnError
 )
 
-// ParseWithFlagSet applies environment variables and parses args for a scoped
-// FlagSet. Environment names are lowercased and underscores become hyphens;
-// variables without an underscore or a matching flag are ignored. Argument
-// values take precedence over environment values.
+// ParseWithFlagSet applies scoped environment values and parses args into fs.
 func ParseWithFlagSet(fs *FlagSet, args []string) error {
 	// FlagSets are optional, but generally filled.
 	if fs == nil {

@@ -6,7 +6,7 @@ import (
 )
 ```
 
-Package cli implements a minimal, opinionated command and flag framework
+Package `cli` implements a minimal, opinionated command and flag framework
 built on spf13/pflag.
 
 An App registers command constructors with [App.AddCommand]. The selected
@@ -30,7 +30,7 @@ if err := app.Run(); err != nil {
 }
 ```
 
-[App.DefaultCommand] selects a command when no explicit command is present.
+[App.DefaultCommand] selects a command when the caller names none.
 Flags are defined in [Command.Bind]. Before argument parsing, matching
 environment variables are applied to unchanged flags: names are lowercased
 and underscores become hyphens, so DB_DSN maps to --db-dsn.
@@ -49,7 +49,7 @@ parsing errors print relevant usage before being returned. Errors produced by
 type App struct {
 	// Name is the executable name shown in usage output.
 	Name	string
-	// DefaultCommand is selected when no explicit command is provided.
+	// DefaultCommand is selected if no explicit command is provided.
 	DefaultCommand	string
 	// Stdout receives the usage text printed when help is asked for.
 	// A nil Stdout means os.Stdout.
@@ -136,87 +136,81 @@ var (
 - `func (*App) Run () error`
 - `func (*App) RunWithArgs (args []string) error`
 
-### NewApp
+### `NewApp`
 
-NewApp creates a new App instance.
+`NewApp` creates a new App instance.
 
 ```go
 func NewApp (name string) *App
 ```
 
-### ParseWithFlagSet
+### `ParseWithFlagSet`
 
-ParseWithFlagSet applies environment variables and parses args for a scoped
-FlagSet. Environment names are lowercased and underscores become hyphens;
-variables without an underscore or a matching flag are ignored. Argument
-values take precedence over environment values.
+`ParseWithFlagSet` applies scoped environment values and parses args into fs.
 
 ```go
 func ParseWithFlagSet (fs *FlagSet, args []string) error
 ```
 
-### AddCommand
+### `AddCommand`
 
-AddCommand adds a command to the app.
+`AddCommand` adds a command to the app.
 
 ```go
 func (*App) AddCommand (name,title string, constructor func() *Command)
 ```
 
-### FindCommand
+### `FindCommand`
 
-FindCommand finds a command for the app.
+`FindCommand` finds a command for the app.
 
 ```go
 func (*App) FindCommand (commands []string, fallback string) (*Command, error)
 ```
 
-### HasCommand
+### `HasCommand`
 
-HasCommand checks if a command exists in the app.
+`HasCommand` checks if a command exists in the app.
 
 ```go
 func (*App) HasCommand (name string) bool
 ```
 
-### Help
+### `Help`
 
-Help prints out registered commands for app.
+`Help` prints out registered commands for app.
 
 ```go
 func (*App) Help ()
 ```
 
-### HelpCommand
+### `HelpCommand`
 
-HelpCommand prints out help for a specific command.
+`HelpCommand` prints out help for a specific command.
 
 ```go
 func (*App) HelpCommand (fs *FlagSet, command *Command)
 ```
 
-### ParseCommands
+### `ParseCommands`
 
-ParseCommands cleans up args[], returning only commands.
-If no commands are detected, DefaultCommand is returned.
+`ParseCommands` returns leading command names, defaulting to DefaultCommand.
 
 ```go
 func (*App) ParseCommands (args []string) []string
 ```
 
-### Run
+### `Run`
 
-Run passes os.Args without the command name to RunWithArgs().
+`Run` passes os.Args minus the command name to RunWithArgs().
 
 ```go
 func (*App) Run () error
 ```
 
-### RunWithArgs
+### `RunWithArgs`
 
-RunWithArgs selects and executes a command with a context canceled by SIGINT
-or SIGTERM. Help requests return nil; lookup and flag parsing errors print
-usage, while errors returned by Command.Run do not.
+`RunWithArgs` executes the selected command with a SIGINT/SIGTERM context.
 
 ```go
 func (*App) RunWithArgs (args []string) error
@@ -226,7 +220,7 @@ func (*App) RunWithArgs (args []string) error
 
 <section name="ExampleApp">
 
-### ExampleApp
+### `ExampleApp`
 
 ```go
 func ExampleApp() {
