@@ -63,12 +63,10 @@ var (
 
 // ParseWithFlagSet applies scoped environment values and parses args into fs.
 func ParseWithFlagSet(fs *FlagSet, args []string) error {
-	// FlagSets are optional, but generally filled.
 	if fs == nil {
 		return nil
 	}
 
-	// parse environment variables and set on FlagSet
 	for _, v := range os.Environ() {
 		vals := strings.SplitN(v, "=", 2)
 		if len(vals) != 2 {
@@ -77,7 +75,6 @@ func ParseWithFlagSet(fs *FlagSet, args []string) error {
 
 		flagName := vals[0]
 
-		// only consider scoped envs
 		if !strings.Contains(flagName, "_") {
 			continue
 		}
@@ -85,7 +82,6 @@ func ParseWithFlagSet(fs *FlagSet, args []string) error {
 		flagName = strings.ToLower(flagName)
 		flagName = strings.Replace(flagName, "_", "-", -1)
 
-		// check if destination flag exists or modified
 		fn := fs.Lookup(flagName)
 		if fn == nil || fn.Changed {
 			continue

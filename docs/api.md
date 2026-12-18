@@ -246,10 +246,6 @@ func ExampleApp() {
 		}
 	})
 
-	// In a real program you would call:
-	//     _ = app.Run()
-	//
-	// For examples/tests, invoke RunWithArgs directly.
 	_ = app.RunWithArgs([]string{"version"})
 
 	// Output:

@@ -7,9 +7,6 @@ import (
 	"github.com/titpetric/cli/tests/assert"
 )
 
-// recordingTB stands in for a *testing.T so the failure reporters can be
-// called without failing the test that calls them. Only Fail and FailNow are
-// reached; the embedded nil TB is never used.
 type recordingTB struct {
 	testing.TB
 
@@ -24,7 +21,6 @@ func (r *recordingTB) FailNow() {
 	r.failed = true
 }
 
-// suiteFixture exercises TestSuite and Run.
 type suiteFixture struct {
 	assert.TestSuite
 
@@ -46,7 +42,6 @@ func (s *suiteFixture) TestPasses() {
 	assert.True(s.T(), true, "the suite hands its T to the test")
 }
 
-// TestAssert invokes every assertion on the path where it holds.
 func TestAssert(t *testing.T) {
 	t.Run("core", assertCore)
 	t.Run("reporters", assertReporters)
@@ -76,9 +71,6 @@ func assertCore(t *testing.T) {
 	assert.Assert(t, true, "condition holds for %d", 42)
 }
 
-// assertReporters drives Errorf and Fail against a stand-in TB, so the failure
-// they raise is recorded instead of failing this test. Both print the message
-// to stdout, which is what the two lines in a passing run are.
 func assertReporters(t *testing.T) {
 	errorf := &recordingTB{}
 	assert.Errorf(errorf, "reporter check: %d", 42)

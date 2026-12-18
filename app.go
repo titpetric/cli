@@ -70,14 +70,12 @@ func (app *App) RunWithArgs(args []string) error {
 	explicitCommand := app.hasExplicitCommand(args)
 	command, err := app.FindCommand(commands, app.DefaultCommand)
 
-	// Create a scoped FlagSet for this command
 	name := app.Name
 	if command != nil {
 		name = command.Name
 	}
 	fs := NewFlagSet(name, ContinueOnError)
 	fs.SetOutput(app.stderr())
-	// Usage only runs when help was asked for, so it prints to Stdout.
 	fs.Usage = func() {
 		if command != nil && explicitCommand {
 			app.HelpCommand(fs, command)
@@ -94,18 +92,15 @@ func (app *App) RunWithArgs(args []string) error {
 		return err
 	}
 
-	// bind command specific flags
 	if command.Bind != nil {
 		command.Bind(fs)
 	}
 
-	// build a separate FlagSet with only command-specific flags
 	command.Flags = NewFlagSet(command.Name+"-flags", ContinueOnError)
 	fs.VisitAll(func(f *Flag) {
 		command.Flags.AddFlag(f)
 	})
 
-	// parse flags and set from environment
 	if err := ParseWithFlagSet(fs, args); err != nil {
 		if errors.Is(err, ErrHelp) {
 			return nil
@@ -114,7 +109,6 @@ func (app *App) RunWithArgs(args []string) error {
 		return err
 	}
 
-	// Run command if defined
 	if command.Run != nil {
 		remainingArgs := fs.Args()
 
@@ -180,7 +174,6 @@ func (app *App) helpCommand(w io.Writer, fs *FlagSet, command *Command) {
 		}
 	}
 
-	// Print command-specific flags only (excludes --help)
 	flags := fs
 	if command.Flags != nil {
 		flags = command.Flags
@@ -188,8 +181,6 @@ func (app *App) helpCommand(w io.Writer, fs *FlagSet, command *Command) {
 	if flags.HasFlags() {
 		fmt.Fprintln(w, "Available options:")
 		fmt.Fprintln(w)
-		// PrintDefaults writes to the FlagSet's own output, which
-		// would split the usage text across two streams.
 		fmt.Fprint(w, flags.FlagUsages())
 		fmt.Fprintln(w)
 	}
@@ -234,8 +225,6 @@ func (app *App) FindCommand(commands []string, fallback string) (*Command, error
 		return command, nil
 	}
 
-	// This is just fully naive, we use the first command we find
-	// but we could be smarter and have sub commands? Maybe one day.
 	if len(commands) > 0 {
 		commandName := commands[0]
 		if info, ok := app.commands[commandName]; ok {

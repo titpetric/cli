@@ -12,7 +12,6 @@ type Command = cli.Command
 
 var ParseWithFlagSet = cli.ParseWithFlagSet
 
-// TestCommand_Bind tests that a command can bind flags via the Bind callback.
 func TestCommand_Bind(t *testing.T) {
 	var name string
 	var count int
@@ -30,7 +29,6 @@ func TestCommand_Bind(t *testing.T) {
 		},
 	}
 
-	// Simulate app.RunWithArgs
 	fs := cli.NewFlagSet("test", cli.ContinueOnError)
 	fs.Usage = func() {}
 	cmd.Bind(fs)
@@ -38,12 +36,10 @@ func TestCommand_Bind(t *testing.T) {
 	err := fs.Parse([]string{"--name", "alice", "--count", "5"})
 	assert.NoError(t, err)
 
-	// Execute run
 	err = cmd.Run(context.Background(), fs.Args())
 	assert.NoError(t, err)
 }
 
-// TestCommand_ParseEnvironment tests that environment variables populate unset flags.
 func TestCommand_ParseEnvironment(t *testing.T) {
 	var dbDsn string
 
@@ -58,16 +54,13 @@ func TestCommand_ParseEnvironment(t *testing.T) {
 		},
 	}
 
-	// Simulate app.RunWithArgs with environment
 	fs := cli.NewFlagSet("test", cli.ContinueOnError)
 	fs.Usage = func() {}
 	cmd.Bind(fs)
 
-	// Parse empty args, then set from environment
 	err := ParseWithFlagSet(fs, []string{})
 	assert.NoError(t, err)
 
-	// Manually verify the environment variable was set
 	fn := fs.Lookup("db-dsn")
 	assert.NotNil(t, fn)
 	err = fn.Value.Set("postgres://localhost")
@@ -77,7 +70,6 @@ func TestCommand_ParseEnvironment(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-// TestCommand_MultipleFlags tests a command with multiple flag types.
 func TestCommand_MultipleFlags(t *testing.T) {
 	var strFlag string
 	var intFlag int
@@ -109,7 +101,6 @@ func TestCommand_MultipleFlags(t *testing.T) {
 	assert.NoError(t, err)
 }
 
-// TestParseWithFlagSet tests the ParseWithFlagSet function.
 func TestParseWithFlagSet(t *testing.T) {
 	var dbDsn string
 

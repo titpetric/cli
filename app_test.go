@@ -13,7 +13,6 @@ import (
 
 var NewApp = cli.NewApp
 
-// TestApp_AddCommand tests that commands are registered and can be found.
 func TestApp_AddCommand(t *testing.T) {
 	app := NewApp("testapp")
 
@@ -32,7 +31,6 @@ func TestApp_AddCommand(t *testing.T) {
 	assert.Equal(t, "hello", cmd.Name)
 }
 
-// TestApp_FindCommand_NotFound tests that findCommand returns an error for unknown commands.
 func TestApp_FindCommand_NotFound(t *testing.T) {
 	app := NewApp("testapp")
 
@@ -41,7 +39,6 @@ func TestApp_FindCommand_NotFound(t *testing.T) {
 	assert.Contains(t, err.Error(), "unknown command")
 }
 
-// TestApp_FindCommand_NoCommand tests that findCommand rejects an absent command.
 func TestApp_FindCommand_NoCommand(t *testing.T) {
 	app := NewApp("testapp")
 
@@ -50,7 +47,6 @@ func TestApp_FindCommand_NoCommand(t *testing.T) {
 	assert.Contains(t, err.Error(), "no command specified")
 }
 
-// TestParseCommands tests that parseCommands extracts command names up to the first pflag.
 func TestParseCommands(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -94,7 +90,6 @@ func TestParseCommands(t *testing.T) {
 	}
 }
 
-// TestApp_RunWithArgs_Help tests that --help and -h show help without error.
 func TestApp_RunWithArgs_Help(t *testing.T) {
 	newApp := func() *cli.App {
 		app := NewApp("testapp")
@@ -126,7 +121,6 @@ func TestApp_RunWithArgs_Help(t *testing.T) {
 	}
 }
 
-// TestApp_RunWithArgs_Integration tests the full command execution flow.
 func TestApp_RunWithArgs_Integration(t *testing.T) {
 	app := NewApp("testapp")
 	executed := false
@@ -149,14 +143,11 @@ func TestApp_RunWithArgs_Integration(t *testing.T) {
 		return cmd
 	})
 
-	// Simulate command line with flag
 	err := app.RunWithArgs([]string{"test", "--msg", "hello"})
 	assert.NoError(t, err)
 	assert.True(t, executed)
 }
 
-// TestApp_RunWithArgs_CommandErrorDoesNotPrintUsage ensures runtime failures
-// are not presented as command-line usage errors.
 func TestApp_RunWithArgs_CommandErrorDoesNotPrintUsage(t *testing.T) {
 	app := NewApp("testapp")
 	wantErr := errors.New("command failed")
@@ -176,8 +167,6 @@ func TestApp_RunWithArgs_CommandErrorDoesNotPrintUsage(t *testing.T) {
 	assert.Empty(t, stderr.String())
 }
 
-// TestApp_RunWithArgs_UsageStreams tests that requested help goes to Stdout
-// while the usage printed for a rejected command or flag goes to Stderr.
 func TestApp_RunWithArgs_UsageStreams(t *testing.T) {
 	newApp := func(stdout, stderr *bytes.Buffer) *cli.App {
 		app := NewApp("testapp")
@@ -221,7 +210,6 @@ func TestApp_RunWithArgs_UsageStreams(t *testing.T) {
 	})
 }
 
-// TestApp_Run tests that Run dispatches os.Args minus the program name.
 func TestApp_Run(t *testing.T) {
 	app := NewApp("testapp")
 	var got []string
@@ -245,7 +233,6 @@ func TestApp_Run(t *testing.T) {
 	assert.Equal(t, []string{"alpha"}, got)
 }
 
-// TestApp_Help tests that Help lists every registered command with its title.
 func TestApp_Help(t *testing.T) {
 	app := NewApp("testapp")
 	app.AddCommand("first", "The first command", func() *Command { return &Command{} })
@@ -260,8 +247,6 @@ func TestApp_Help(t *testing.T) {
 	assert.Contains(t, output.String(), "second    The second command")
 }
 
-// TestApp_HelpCommand tests that HelpCommand prints the usage line, the
-// command description and the flags bound by the command.
 func TestApp_HelpCommand(t *testing.T) {
 	app := NewApp("testapp")
 	var msg string
@@ -286,8 +271,6 @@ func TestApp_HelpCommand(t *testing.T) {
 	assert.Contains(t, output.String(), "--msg")
 }
 
-// TestApp_HelpCommand_Default tests that a default command is not named in
-// its own usage line.
 func TestApp_HelpCommand_Default(t *testing.T) {
 	app := NewApp("testapp")
 	command := &Command{Name: "test", Default: true}
@@ -301,7 +284,6 @@ func TestApp_HelpCommand_Default(t *testing.T) {
 	assert.NotContains(t, output.String(), "Available options:")
 }
 
-// TestApp_HasCommand tests that HasCommand reports registered commands only.
 func TestApp_HasCommand(t *testing.T) {
 	app := NewApp("testapp")
 	assert.False(t, app.HasCommand("test"))

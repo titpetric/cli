@@ -8,8 +8,6 @@ import (
 	"github.com/titpetric/cli/tests/assert"
 )
 
-// assertExtra invokes the assertions in assert_extra.go on the path where
-// they hold. TestAssert runs it.
 func assertExtra(t *testing.T) {
 	var typed *int
 
